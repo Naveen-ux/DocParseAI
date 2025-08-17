@@ -50,8 +50,11 @@ class DOLPHIN:
         """
         # Prepare image
         pixel_values = self.processor(image, return_tensors="pt").pixel_values
-        pixel_values = pixel_values.half()
-            
+        if self.device == "cuda":
+            pixel_values = pixel_values.half()
+        else:
+            pixel_values = pixel_values.float()
+        
         # Prepare prompt
         prompt = f"<s>{prompt} <Answer/>"
         prompt_ids = self.tokenizer(
